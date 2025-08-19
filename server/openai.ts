@@ -51,43 +51,73 @@ export async function generateSyllabusResponse(
 function generateDemoResponse(userMessage: string, syllabusContent: string): string {
   const message = userMessage.toLowerCase();
   
+  console.log("Demo mode - Syllabus content length:", syllabusContent.length);
+  console.log("Demo mode - First 200 chars:", syllabusContent.substring(0, 200));
+  
   if (!syllabusContent || syllabusContent.trim() === '') {
     return "I notice you haven't uploaded any syllabus files yet. Please upload your course syllabus (TXT, DOC, or DOCX format) using the upload button, and then I'll be able to answer questions about your course content, assignments, and policies.\n\n**Note: This is demo mode. For full AI responses, please add credits to your OpenAI account.**";
   }
 
   // Generate contextual responses based on syllabus content and user question
   if (message.includes('assignment') || message.includes('homework') || message.includes('due') || message.includes('deadline')) {
-    return `Based on your uploaded syllabus, I can see information about assignments and deadlines. Here's what I found:\n\n${getRelevantContent(syllabusContent, ['assignment', 'homework', 'due', 'deadline', 'submit'])}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
+    const content = getRelevantContent(syllabusContent, ['assignment', 'homework', 'due', 'deadline', 'submit']);
+    return `Based on your uploaded syllabus, I can see information about assignments and deadlines. Here's what I found:\n\n${content}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
   }
   
-  if (message.includes('exam') || message.includes('test') || message.includes('midterm') || message.includes('final')) {
-    return `Here's what I found about exams and tests in your syllabus:\n\n${getRelevantContent(syllabusContent, ['exam', 'test', 'midterm', 'final', 'quiz'])}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
+  if (message.includes('exam') || message.includes('test') || message.includes('midterm') || message.includes('final') || message.includes('topic') || message.includes('covered')) {
+    const content = getRelevantContent(syllabusContent, ['exam', 'test', 'midterm', 'final', 'quiz', 'topic', 'covered', 'chapter', 'material']);
+    return `Here's what I found about exams and tests in your syllabus:\n\n${content}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
   }
   
-  if (message.includes('textbook') || message.includes('book') || message.includes('material') || message.includes('reading')) {
-    return `Here are the required materials and readings from your syllabus:\n\n${getRelevantContent(syllabusContent, ['textbook', 'book', 'material', 'reading', 'required'])}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
+  if (message.includes('textbook') || message.includes('book') || message.includes('material') || message.includes('reading') || message.includes('required')) {
+    const content = getRelevantContent(syllabusContent, ['textbook', 'book', 'material', 'reading', 'required']);
+    return `Here are the required materials and readings from your syllabus:\n\n${content}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
   }
   
   if (message.includes('grade') || message.includes('grading') || message.includes('score')) {
-    return `Here's information about grading from your syllabus:\n\n${getRelevantContent(syllabusContent, ['grade', 'grading', 'score', 'point', '%', 'percent'])}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
+    const content = getRelevantContent(syllabusContent, ['grade', 'grading', 'score', 'point', '%', 'percent']);
+    return `Here's information about grading from your syllabus:\n\n${content}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
+  }
+  
+  if (message.includes('schedule') || message.includes('calendar') || message.includes('week') || message.includes('date')) {
+    const content = getRelevantContent(syllabusContent, ['schedule', 'calendar', 'week', 'date', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday']);
+    return `Here's the course schedule information from your syllabus:\n\n${content}\n\n**Note: This is demo mode. For detailed AI analysis, please add credits to your OpenAI account.**`;
   }
   
   // Default response with syllabus excerpt
-  const excerpt = syllabusContent.substring(0, 300) + (syllabusContent.length > 300 ? '...' : '');
-  return `I can see your syllabus content. Here's a brief excerpt:\n\n"${excerpt}"\n\nFor more specific answers about "${userMessage}", please add credits to your OpenAI account to enable full AI responses.\n\n**Note: This is demo mode - basic keyword matching only.**`;
+  const excerpt = syllabusContent.substring(0, 400) + (syllabusContent.length > 400 ? '...' : '');
+  return `I can see your syllabus content. Here's what's available:\n\n"${excerpt}"\n\nFor more specific answers about "${userMessage}", please add credits to your OpenAI account to enable full AI responses.\n\n**Note: This is demo mode - basic keyword matching only.**`;
 }
 
 function getRelevantContent(content: string, keywords: string[]): string {
+  // Split by both sentences and lines to catch more content
+  const lines = content.split(/[\n\r]+/).filter(s => s.trim().length > 0);
   const sentences = content.split(/[.!?]+/).filter(s => s.trim().length > 0);
-  const relevantSentences = sentences.filter(sentence => 
-    keywords.some(keyword => sentence.toLowerCase().includes(keyword))
+  const allText = [...lines, ...sentences];
+  
+  const relevantText = allText.filter(text => 
+    keywords.some(keyword => text.toLowerCase().includes(keyword))
   );
   
-  if (relevantSentences.length === 0) {
-    return "I couldn't find specific information about this topic in your syllabus. You may want to check with your instructor.";
+  if (relevantText.length === 0) {
+    // Try broader search if no exact matches
+    const broadSearch = allText.filter(text => {
+      const textLower = text.toLowerCase();
+      return keywords.some(keyword => {
+        // Also check for partial matches
+        return textLower.includes(keyword.substring(0, 4)) || 
+               keyword.includes(textLower.substring(0, 4));
+      });
+    });
+    
+    if (broadSearch.length === 0) {
+      return "I couldn't find specific information about this topic in your syllabus. You may want to check with your instructor.";
+    }
+    
+    return broadSearch.slice(0, 3).map(text => text.trim()).join('\n\n');
   }
   
-  return relevantSentences.slice(0, 3).join('. ') + '.';
+  return relevantText.slice(0, 4).map(text => text.trim()).join('\n\n');
 }
 
 export async function generateChatTitle(firstMessage: string): Promise<string> {
