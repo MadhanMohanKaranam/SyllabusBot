@@ -1,0 +1,56 @@
+COMPUTER SCIENCE 101 - INTRODUCTION TO PROGRAMMING
+Spring 2024 Syllabus
+
+COURSE INFORMATION
+Instructor: Dr. Jane Smith
+Email: jsmith@university.edu
+Office Hours: Tuesdays and Thursdays 2:00-4:00 PM
+Credits: 3
+
+COURSE DESCRIPTION
+This course introduces students to fundamental programming concepts using Python. Students will learn problem-solving techniques, basic algorithms, and software development practices.
+
+REQUIRED MATERIALS
+- Textbook: "Python Programming: An Introduction to Computer Science" by John Zelle (3rd Edition)
+- Python 3.x software (free download)
+- Access to university computer lab
+
+ASSIGNMENTS AND GRADING
+- Programming Assignments (40%): 8 assignments throughout the semester
+- Midterm Exam (25%): October 15, 2024
+- Final Exam (25%): December 10, 2024
+- Class Participation (10%): Attendance and engagement
+
+ASSIGNMENT DEADLINES
+- Assignment 1: September 15, 2024 - Basic Python syntax
+- Assignment 2: September 29, 2024 - Variables and data types
+- Assignment 3: October 13, 2024 - Control structures
+- Assignment 4: October 27, 2024 - Functions
+- Assignment 5: November 10, 2024 - Lists and dictionaries
+- Assignment 6: November 24, 2024 - File handling
+- Assignment 7: December 1, 2024 - Object-oriented programming
+- Assignment 8: December 8, 2024 - Final project
+
+GRADING SCALE
+A: 90-100%
+B: 80-89%
+C: 70-79%
+D: 60-69%
+F: Below 60%
+
+COURSE POLICIES
+- Late assignments will lose 10% per day
+- No makeup exams without prior arrangement
+- Academic integrity is strictly enforced
+- Students with disabilities should contact the Office of Disability Services
+
+COURSE SCHEDULE
+Week 1-2: Python basics and syntax
+Week 3-4: Variables, input/output, and data types
+Week 5-6: Conditional statements and loops
+Week 7-8: Functions and modules
+Week 9: Midterm exam and review
+Week 10-11: Data structures (lists, tuples, dictionaries)
+Week 12-13: File handling and error management
+Week 14-15: Object-oriented programming
+Week 16: Final project presentations and final exam
